@@ -1,0 +1,26 @@
+{
+  "name": "pulsewatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PulseWatch - Cloud-Based Website Monitoring & Incident Alerting System",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@pulsewatch/backend",
+    "dev:frontend": "npm run dev --workspace=@pulsewatch/frontend",
+    "dev:worker": "npm run dev --workspace=@pulsewatch/worker",
+    "start:backend": "npm run start --workspace=@pulsewatch/backend",
+    "start:worker": "npm run start --workspace=@pulsewatch/worker",
+    "test:backend": "npm run test --workspace=@pulsewatch/backend",
+    "test:worker": "npm run test --workspace=@pulsewatch/worker",
+    "build:frontend": "npm run build --workspace=@pulsewatch/frontend",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

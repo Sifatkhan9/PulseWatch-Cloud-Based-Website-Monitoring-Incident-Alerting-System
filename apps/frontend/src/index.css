@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  --bg-page: #eef2ff;
+  --bg-card: rgba(255, 255, 255, 0.68);
+  --bg-subtle: rgba(241, 245, 249, 0.58);
+  --bg-hover: rgba(255, 255, 255, 0.85);
+
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-outer: rgba(148, 163, 184, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 32px rgba(31, 41, 55, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --border-default: rgba(148, 163, 184, 0.28);
+  --border-strong: rgba(100, 116, 139, 0.36);
+
+  --mesh-a: rgba(99, 102, 241, 0.16);
+  --mesh-b: rgba(56, 189, 248, 0.15);
+  --mesh-c: rgba(168, 85, 247, 0.12);
+  --mesh-base: #f4f7fb;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(#f4f7fb, #070b14);
+    --bg-card: light-dark(rgba(255, 255, 255, 0.68), rgba(15, 23, 42, 0.62));
+    --bg-subtle: light-dark(rgba(241, 245, 249, 0.58), rgba(30, 41, 59, 0.52));
+    --bg-hover: light-dark(rgba(255, 255, 255, 0.86), rgba(30, 41, 59, 0.78));
+
+    --glass-bg: light-dark(rgba(255, 255, 255, 0.66), rgba(15, 23, 42, 0.58));
+    --glass-bg-strong: light-dark(rgba(255, 255, 255, 0.78), rgba(15, 23, 42, 0.74));
+    --glass-bg-subtle: light-dark(rgba(255, 255, 255, 0.46), rgba(30, 41, 59, 0.42));
+    --glass-border: light-dark(rgba(255, 255, 255, 0.74), rgba(148, 163, 184, 0.16));
+    --glass-border-outer: light-dark(rgba(148, 163, 184, 0.24), rgba(148, 163, 184, 0.14));
+    --glass-highlight: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.08));
+
+    --text-primary: light-dark(#0f172a, #f8fafc);
+    --text-secondary: light-dark(#334155, #cbd5e1);
+    --text-muted: light-dark(#64748b, #94a3b8);
+
+    --border-default: light-dark(rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.18));
+    --border-strong: light-dark(rgba(100, 116, 139, 0.36), rgba(148, 163, 184, 0.3));
+
+    --mesh-a: light-dark(rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.24));
+    --mesh-b: light-dark(rgba(56, 189, 248, 0.15), rgba(14, 165, 233, 0.18));
+    --mesh-c: light-dark(rgba(168, 85, 247, 0.12), rgba(139, 92, 246, 0.18));
+    --mesh-base: light-dark(#f4f7fb, #070b14);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--mesh-base);
+    background-image:
+      radial-gradient(at 12% 10%, var(--mesh-a) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, var(--mesh-b) 0px, transparent 45%),
+      radial-gradient(at 52% 92%, var(--mesh-c) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border-outer);
+    box-shadow:
+      inset 0 1px 0 0 var(--glass-highlight),
+      var(--glass-shadow);
+  }
+
+  .glass-sidebar {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    border-right: 1px solid var(--glass-border-outer);
+    box-shadow: inset -1px 0 0 0 var(--glass-highlight);
+  }
+
+  .glass-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border-bottom: 1px solid var(--glass-border-outer);
+    box-shadow: inset 0 -1px 0 0 var(--glass-highlight);
+  }
+
+  .glass-subtle {
+    background: var(--glass-bg-subtle);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid var(--glass-border-outer);
+    box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+  }
+
+  .glass-pill {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid var(--glass-border-outer);
+    box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  max-width: min(92vw, 34rem);
+  width: 100%;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
